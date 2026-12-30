@@ -1,0 +1,276 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+import { Download } from "lucide-react";
+
+export default function BlogPage() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  const indicatorClasses = (index: number) =>
+    `h-1.5 rounded-full transition-all duration-300 ${
+      hoveredIndex === index ? "w-64 bg-[#00418d]" : "w-24 bg-[#c3dfff]"
+    }`;
+
+  const blogPosts = [
+    {
+      img: "/images/blogpage/1.png",
+      title: "The Importance of Upskilling in Today's Job Market",
+      subtitle: "Why Upskilling Matters in 2025",
+      downloadName: "skillkwiz-upskilling-2025.txt",
+    },
+    {
+      img: "/images/blogpage/2.png",
+      title: "How Gamified Learning Enhances Skill Retention",
+      subtitle: "The Psychology Behind Gamification",
+      downloadName: "skillkwiz-gamification-guide.txt",
+    },
+    {
+      img: "/images/blogpage/3.png",
+      title: "Soft Skills vs. Hard Skills: What Matters More?",
+      subtitle: "The Difference Between Soft and Hard Skills",
+      downloadName: "skillkwiz-soft-vs-hard-skills.txt",
+    },
+  ];
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="w-full bg-white py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-10">
+            <h2 className="text-3xl font-bold text-center mb-3">
+              Mastering Knowledge & Growth
+            </h2>
+            <p className="text-center max-w-3xl mx-auto mb-6">
+              In a world of constant change, continuous learning is the key to
+              success...
+            </p>
+
+            {/* Indicators */}
+            <div className="flex justify-center gap-2 mb-8">
+              {blogPosts.map((_, index) => (
+                <div key={index} className={indicatorClasses(index)} />
+              ))}
+            </div>
+
+            {/* Featured Blog Posts */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {blogPosts.map((post, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col group"
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                >
+                  <div className="relative mb-3 overflow-hidden rounded-lg">
+                    <Image
+                      src={post.img}
+                      alt={post.title}
+                      width={380}
+                      height={240}
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <h3 className="text-lg font-bold mb-1">{post.title}</h3>
+                  <a
+                    href="/downloads/skillkwiz-sample-resource.txt"
+                    download={post.downloadName}
+                    className="inline-flex items-center gap-1.5 text-sm text-[#00418d] font-medium hover:underline w-fit"
+                  >
+                    <span>{post.subtitle}</span>
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Filter Buttons */}
+          {/* <div className="flex justify-center gap-4 mb-12">
+            <button className="px-8 py-2 bg-[#00418d] text-white rounded-full">
+              All Posts
+            </button>
+            <button className="px-8 py-2 bg-[#c3dfff] text-[#00418d] rounded-full">
+              Latest
+            </button>
+          </div> */}
+
+          {/* Secondary Blog Posts */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+            {/* Blog Post 4 */}
+            <div className="flex flex-col h-full">
+              <div className="relative h-60 mb-4">
+                <Image
+                  src="/images/blogpage/4.png"
+                  alt="Tech skills"
+                  width={580}
+                  height={240}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="text-xl font-bold mb-2">
+                Top 10 Tech Skills That Can Land You a High-Paying Job
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Why Tech Skills Are Essential in 2025
+              </p>
+            </div>
+
+            {/* Blog Post 5 */}
+            <div className="flex flex-col h-full">
+              <div className="relative h-60 mb-4">
+                <Image
+                  src="/images/blogpage/5.png"
+                  alt="Learning motivation"
+                  width={580}
+                  height={240}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="text-xl font-bold mb-2">
+                How to Stay Motivated While Learning New Skills
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Why Motivation Is Key to Skill Development
+              </p>
+            </div>
+          </div>
+
+          {/* Knowledge Articles */}
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold mb-4">
+              Mastering Knowledge & Growth
+            </h2>
+            <p className="max-w-4xl mb-8">
+              Knowledge is the foundation of growth. Embrace new ideas, sharpen
+              your skills, and stay inspired with insights that empower you to
+              achieve more in both your personal and professional journey.
+            </p>
+
+            {/* Knowledge Articles */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/6.png"
+                    alt="Online learning"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    The Future of Online Learning
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/7.png"
+                    alt="Career skills"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    5 Essential Skills to Boost Your Career in 2025
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/8.png"
+                    alt="Gamification"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    How Gamification Enhances Learning & Engagement
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/1.png"
+                    alt="Career boost"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    5 Essential Skills to Boost Your Career in 2025
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/4.png"
+                    alt="Microlearning"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    The Power of Microlearning
+                  </h3>
+                </div>
+              </div>
+
+              <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 flex-shrink-0">
+                  <Image
+                    src="/images/blogpage/2.png"
+                    alt="Learning revolution"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">
+                    Trends to Watch in 2025
+                  </p>
+                  <h3 className="text-lg font-bold">
+                    Revolutionizing the Way We Learn
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

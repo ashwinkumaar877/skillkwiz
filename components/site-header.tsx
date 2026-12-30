@@ -43,13 +43,8 @@ export default function SiteHeader() {
                   className="w-full h-auto object-contain"
                 />
               </span>
-              <span className="flex flex-col leading-tight">
-                <span className="text-sm sm:text-[15px] font-bold tracking-wide text-white">
-                  SkillKwiz
-                </span>
-                <span className="text-[10px] text-blue-100 leading-none">
-                  How much do you know?
-                </span>
+              <span className="text-sm sm:text-[15px] font-bold tracking-wide text-white">
+                SkillKwiz
               </span>
             </Link>
 
